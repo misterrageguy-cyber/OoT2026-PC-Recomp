@@ -1,6 +1,6 @@
 {
-  "version": "1.1.9",
-  "installer_stamp": "20261130-111739",
+  "version": "1.1.10",
+  "installer_stamp": "20261207-030933",
   "engine_base": "v2.3.2",
   "engine_source_sha256": {
     "engine/.gitattributes": "e5f3ddcef39226a920751f1f54d040b0a2fadecf2dfd423d4652c5840c23a7bc",
@@ -1108,7 +1108,7 @@
     "engine/gpu/vk/vk_jobs.cpp": "3b4dda30286a79355a3ecaab8b3beddde62a0e7731e4495b245ca9bfac4d1573",
     "engine/gpu/vk/vk_jobs.h": "a281f7655685f34d7520b3dca3ac5abcaaaeede288ad8ae8048dfa7c9d5638c6",
     "engine/gpu/vk/vk_loader.h": "39ab0d15d59867f2234f797e795f7268d0f21460e0bc58ea753ee8ca2970170d",
-    "engine/gpu/vk/vk_main.cpp": "350fa83a8b0ff34b017e85f0101b2efbaa4d5e0d60d1551696c3625852dc4d8b",
+    "engine/gpu/vk/vk_main.cpp": "839d1f7ce20ee952aab464ade6369bf16cf0f9891cad7cea2b720f0b7cb06fda",
     "engine/gpu/vk/vk_memory.cpp": "c4bf2feeba49ceccf6ed21b8c24cf47a96eb5f3fba522c2af6f1a82181b51dd1",
     "engine/gpu/vk/vk_menu.cpp": "ee228ee220092bbaae07b4737a43609bb1d4075ab68653943e6af73b83840418",
     "engine/gpu/vk/vk_menu.h": "f3dbe38ec9d6584f1da804081327f70cb45ffc2b8271daf1fd7ff23f06fd3af2",
@@ -1188,7 +1188,7 @@
     "engine/host/hos_sdl.h": "92bc3367baa437337dbc79bbfcdbcddcb7ca74498c7e74a867bd84968ae1b12f",
     "engine/host/hos_setjmp.c": "c098696b8506f72364d7baab9459a6ccc35d861bd978ac957f26828376a14c70",
     "engine/host/hos_svc.c": "45382ede276e8b6cbb76ea3223bd3b63de5bc5d6e9f114421feb73a5044c2558",
-    "engine/host/hos_thread.c": "3a4c568ac0b671f4f6d9bd916155c565c4212f1e515dcbe7b30ea916bb45476c",
+    "engine/host/hos_thread.c": "07c1caf9a9227501b399b6136986171c765bbe2b74bf65c7bea42493d79bb352",
     "engine/host/hos_wide_size.h": "1db479f252d4e641e1afd69e189884a99a869e6fa80add3869d09f50eac9139f",
     "engine/host/hos_wide_ui.c": "cdad3c333ec5e42f9341434b7db3425c5cdb17f9d8a8031b62b3c81c86b94c3b",
     "engine/host/hos_zstd.c": "daaea1d613aa053cda67e62a4390f40ac1dc108e0fa887be17cd6d5d9758b2c2",
@@ -1215,7 +1215,7 @@
     "engine/host/no_wgpu_stubs.c": "30560df6b1ff102a528cc2cff24af04c0fe803bef9f4d06abc1dc3e8152e6975",
     "engine/host/nvdrv.c": "7189eb2e152f222957334ce361fc20c58ca030473e16d958849af372c67be178",
     "engine/host/nvn_layout.c": "20c3015f98c1342b1be26a12d498f1bc1cda2ba29bca580840d64720304ec4a1",
-    "engine/host/nvn_native.c": "e12e0c46cf79ef6256eae4bd71360cafbdbc5cd4caa51a6d5b684d7a5917754e",
+    "engine/host/nvn_native.c": "79c85c4e5aa5166f8711b3171d941691a610bc332aa5f76fc9db892b4db23920",
     "engine/host/ocr_amiibo.c": "3c354938afe3100d7951cbf0c655d664c61361f00d4ffdefc84211b8b52eb56c",
     "engine/host/ocr_amiibo_file.h": "dbd62a08cc65a446df09d0ffd45505b055a0401032e5266037fd5ead7d770634",
     "engine/host/ocr_amiibo_rules.c": "78f521cb81329c0df9fe423017d0fa894b0c122f36f1ecdd9a3bfb1b1e3a5aa1",
@@ -1243,6 +1243,7 @@
     "engine/host/oot_menu.c": "5c0240334a1a6a7d1553d3f26c736ff4eccda96d8533efa0d613fdb6df020067",
     "engine/host/oot_ocb.c": "81bd61e459845079586c8147f2b61c4572d44b94d8287475120967309fe50fa6",
     "engine/host/oot_state_tap.c": "bd053f4f9918357bd2b17f3b8c67223305868c5f8db0712989eafa499e0a90c0",
+    "engine/host/oot_text_aloud.c": "e5e76f6b5dfd1db92bba2ccffcb8ea366a5ac4743553e723dfa0c729d0369804",
     "engine/host/oot_text_size.c": "6f3c83133026bb5d5579ec7aa61016b79c6fc8ba9ec6e070f64ab89564a61d64",
     "engine/host/options_path.c": "a882f777a588bf4c4a8eb17cac26b776540f1350452d891757725e9d45058c24",
     "engine/host/options_path.h": "88b2481909b3c899d38270c8b1b6fbb1edcbfc00dc8df27569df32f720b4c901",
@@ -1308,7 +1309,7 @@
     "engine/nx2/ocr_view.py": "e470a34314beaf84a39559f68b9e2912b488b1f0e29dece3fdede90bcc9a509f",
     "engine/nx2/oot_fov.py": "48b9107689a63f71703404030c84d93be54d09f1e381feaccdfb4cca56e3cd4c",
     "engine/nx2/oot_jitter.py": "e61119c4f38fc5adcbf6d8383ae26d8e78b321f17a659045d254b66c0d9bcd34",
-    "engine/nx2/oot_patches.py": "f13f9c0d8195c65767c03c0f57360bb52b7cac75825ae013a2e59abf4b815fa1",
+    "engine/nx2/oot_patches.py": "3b554effb42efb7326807f61a063292be083b1d869a5a7aeda7f57c0c1fecbaf",
     "engine/nx2/oot_wide.py": "ade583cda887e1d29ab4aef3cc5f31b22518dfc9e3375497fccc32353805d985",
     "engine/nx2/pgo_pieces.py": "24bcd8eefd96cc2bf87e87ff8fd1db904e466a6323dec7906284d8b3e2925d76",
     "engine/nx2/pipeline_share.py": "aeed07f5c75e467db2ca1cffc64d2f392d5fa92f7254e9eef60748584e8b27f6",
@@ -2672,10 +2673,10 @@
     "engine/wgpu-native/wgpu-native-meta/webgpu.yml": "f9e2ef6f1b5f91ad1c077c15c6fba5f55e6f52935af2adef40bc5597b06bb5ca",
     "engine/wgpu-native/wgpu-native-meta/wgpu-native-git-tag": "390263a8ff03ba3577a2d161b36b5bceb3efa9b668b9dd8aa225aa308aefd03a"
   },
-  "notes": "Corresponding source for v1.1.9: lock-on arrows (write-back diff per vector), foliage impostor fade above 30 fps, mod path key with doubled slashes. No game data, translated game code or bundled recordings.",
-  "distribution_status": "release 1.1.9; no bundled recordings",
+  "notes": "Corresponding source for v1.1.10: startup surface query retry, reused ThreadType lookup, NVN array bind bounds, sages texts keep their pace. No game data, translated game code or bundled recordings.",
+  "distribution_status": "release 1.1.10; no bundled recordings",
   "git_normalized_source_sha256": {
     "engine/gpu/build-shadertool.bat": "9c799d781e874d8f224ee44b54ecc2c21cf7f4d872c62046177129506811ca77"
   },
-  "installer_sha256": "dc02367772239a39b083015139b3192ea70e5e9c57eafffebeb4694b56e840c2"
+  "installer_sha256": "acd2ab88b7cae84341402dd477cd3142b959783cbca58a27ff744ede727fcc27"
 }

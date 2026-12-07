@@ -1,13 +1,12 @@
-**Ocarina Reborn v1.1.9 — Targeting, Foliage & Mods Fixes**
+**Ocarina Reborn v1.1.10 — Stability Fixes**
 
-**🎯 Z-targeting**
-- All four lock-on arrows around an enemy show again. Before, one or two of them often stayed missing for the whole lock-on.
+**🛠️ Stability**
+- Fixed a rare start failure on AMD graphics cards: the game no longer gives up when the driver briefly reports an error right after the window opens.
+- Fixed a case where a newly started game thread could take over an old thread's state and silently not start.
+- Safer graphics data handling: lists of textures, images and buffers are fully checked before they are read.
 
-**🌳 Foliage**
-- Tree leaves fade smoothly between their views again above 30 FPS, instead of whole leaf clusters visibly changing shape as branches sway (for example in the Graveyard, Kokiri Forest and Hyrule Field).
-
-**🧩 Mods**
-- Mods that replace streamed sounds (.bwav voice lines and music) now load and play correctly.
+**💬 Dialogue**
+- With **Text speed** above Normal, the sages' last words on the white screen after a temple are no longer cut off. That screen now keeps the game's own pace so the voice finishes; all other dialogue stays as fast as you chose.
 
 **ℹ️ Updating**
 - Install over your existing version, then let the launcher update the game. The game code is rebuilt once, so it takes a few minutes longer than usual.
