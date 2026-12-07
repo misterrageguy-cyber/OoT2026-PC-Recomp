@@ -822,6 +822,14 @@ bool create_swapchain(uint32_t width, uint32_t height) {
     }
     VkSurfaceCapabilitiesKHR caps;
     VkResult result = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(dev.physical, dev.surface, &caps);
+    // (hookshot) AMD's Windows driver can answer VK_ERROR_UNKNOWN (-13) here for a moment right after the window and its
+    // surface are made: the game's start then failed although the next query would have worked. Before the first swapchain
+    // only, asked again up to 3 times, 50 ms apart
+    for (int attempt = 0; result == VK_ERROR_UNKNOWN && !dev.swapchain && attempt < 3; attempt++) {
+        logf("vk: surface capabilities returned VK_ERROR_UNKNOWN at the start; asking again (%d/3)", attempt + 1);
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        result = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(dev.physical, dev.surface, &caps);
+    }
     if (invalidate_lost_surface(result)) return false;
     if (result != VK_SUCCESS) {
         logf("vk: querying surface capabilities failed (VkResult %d)", (int)result);
