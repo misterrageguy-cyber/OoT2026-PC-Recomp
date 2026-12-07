@@ -51,7 +51,7 @@ def fixed_scale(t):
     t = t.replace(APPLY_OLD, APPLY_NEW, 1).replace(FLAGS_OLD, FLAGS_NEW, 1)
     return t.replace('#include "a64.h"\n', '#include "a64.h"\n' + DECL2, 1), 1
 
-TEXT_DECL = "extern volatile float hos_text_scale;\nextern void hos_oot_text_pane(Ctx *c, uint64_t anim);\n"
+TEXT_DECL = "extern volatile float hos_text_scale;\nextern volatile int hos_text_read_aloud;\nextern void hos_oot_text_pane(Ctx *c, uint64_t anim);\n"
 LIFE_BUILD_ID = "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348"
 LIFE_HEAD = "void f_804bd8c0(Ctx *__restrict A64_NOESC c) {\n"
 MOVE_HEAD = "void f_82c415e0(Ctx *__restrict A64_NOESC c) {\n"
@@ -393,7 +393,7 @@ TEXT_OLD = ("L_80b1e1b4:;\n"
             "if ((uint32_t)c->x[9] == 0) { goto L_80b1e18c; }\n")
 # (the same block in a build with interrupt polls: nx2/poll.py puts the poll before each backward goto, as a block)
 TEXT_OLD_POLLED = TEXT_OLD.replace("{ goto L_80b1e18c; }", "{ { A64_POLL(c); goto L_80b1e18c; } }")
-TEXT_ADD = ("    if (hos_text_scale != 1.0f) { float _t; uint32_t _u; memcpy(&_t,c->vreg[0],4); _t *= hos_text_scale; "
+TEXT_ADD = ("    if (hos_text_scale != 1.0f && !hos_text_read_aloud) { float _t; uint32_t _u; memcpy(&_t,c->vreg[0],4); _t *= hos_text_scale; "
             "memcpy(&_u,&_t,4); a64_vset64(c->vreg[0],_u); }   /* (nx2/oot_patches.py: text speed) */\n"
             "    hos_oot_text_pane(c, c->x[19]);   /* (nx2/oot_patches.py: text size; x19 the LetterAnimControl) */\n")
 TEXT_NEW = TEXT_OLD + TEXT_ADD
@@ -962,6 +962,25 @@ def patch_foliage(s):
     return s, 1
 
 
+# (hookshot) A dialog screen's text lookup (f_80a8c460): right after it answers, host/oot_text_aloud.c notes whether the text
+# is one of the sages' last words read aloud, which keep the game's own pace whatever Text speed says (TEXT_ADD)
+TEXT_OPENED_OLD = "c->x[30] = 0x80a8c4b0ULL; f_80a8b060(c);\n"
+TEXT_OPENED_NEW = TEXT_OPENED_OLD + "    hos_oot_text_opened(c);   /* (nx2/oot_patches.py: host/oot_text_aloud.c) */\n"
+TEXT_OPENED_DECL = "void hos_oot_text_opened(Ctx *c);\n"
+
+
+def patch_text_opened(s):
+    """(text, 1 when made now or found made)"""
+    if TEXT_OPENED_NEW in s:
+        return s, 1
+    if s.count(TEXT_OPENED_OLD) != 1 or s.count('#include "a64.h"\n') != 1:
+        return s, 0
+    s = s.replace(TEXT_OPENED_OLD, TEXT_OPENED_NEW, 1)
+    if TEXT_OPENED_DECL not in s:
+        s = s.replace('#include "a64.h"\n', '#include "a64.h"\n' + TEXT_OPENED_DECL, 1)
+    return s, 1
+
+
 def patch_file(s, name, protect_hearts=False):
     """One lifted file's patches (apply(), and nx2/chunks.py edit_c, a process per file): (its text, the places counted in it, the
     lines to print). The counts add up over the files; report() decides from the sums"""
@@ -1125,6 +1144,11 @@ def patch_file(s, name, protect_hearts=False):
     if leaves != out:
         lines.append("oot_patches: the foliage impostors' fade above 30 fps in " + name)
     out = leaves
+    opened, found = patch_text_opened(out) if protect_hearts else (out, 0)
+    counts["text opened"] += found
+    if opened != out:
+        lines.append("oot_patches: the sages' texts read aloud keep their pace in " + name)
+    out = opened
     out, whole = patch_whole_frames(out)
     counts["whole sites"] += out.count(WHOLE_MARK)   # (made now, or by an earlier run over this file)
     if whole:
@@ -1215,6 +1239,8 @@ def report(paths, counts, protect_hearts=False):
                            or heap_sites[2] < len(OBJECT_ALLOC_SITES)):
         print("oot_patches: WARNING: the OptimizeChangeBank allocations were found %s times, not once each: a full heap is "
               "not tried again" % heap_sites)
+    if protect_hearts and total["text opened"] < 1:
+        print("oot_patches: WARNING: the dialog text lookup was not found: a fast Text speed cuts the sages' voices short")
     if protect_hearts and total["foliage fade"] < 1:
         print("oot_patches: WARNING: the foliage flags were not found: impostors switch views without a fade")
     if protect_hearts and total["box light"] < 1:
