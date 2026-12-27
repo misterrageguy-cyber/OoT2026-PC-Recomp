@@ -4,15 +4,15 @@ This repository contains the **Ocarina Reborn launcher, patched engine and build
 
 A native Windows x64 version of **The Legend of Zelda: Ocarina of Time (Switch 2)**, built on your PC from your own `.nup` game file.
 
-**Current release: v1.1.11 · December 27, 2026**
+**Current release: v1.1.12 · December 27, 2026**
 
 [Download the latest release](https://github.com/ocarina-pc-native-build/ocarina-pc-native-build.github.io/releases/latest) · [Website](https://ocarina-pc-native-build.github.io/) · [Discord](https://discord.gg/vDPAcc6JnY)
 
 ## Source code
 
-The actual **v1.1.11 source** is here: [engine and renderer](engine/), [game-build pipeline](engine/nx2/), [Ocarina Reborn launcher](tools/alpha/launcher/), [installer/build scripts](scripts/), [custom hooks and graphics](tools/alpha/hud/), [tests](tools/alpha/tests/) and [build instructions](BUILDING.md). The original [engine builder source](engine/builder/) is retained alongside the Ocarina Reborn launcher.
+The actual **v1.1.12 source** is here: [engine and renderer](engine/), [game-build pipeline](engine/nx2/), [Ocarina Reborn launcher](tools/alpha/launcher/), [installer/build scripts](scripts/), [custom hooks and graphics](tools/alpha/hud/), [tests](tools/alpha/tests/) and [build instructions](BUILDING.md). The original [engine builder source](engine/builder/) is retained alongside the Ocarina Reborn launcher.
 
-`engine/` contains the already-patched sources used by the released installer, including custom tunic colors and the classic counters fix. Classic-voice preparation imports a user-selected ZIP; recordings are not bundled. `SOURCE-MANIFEST.json` records the engine file hashes and the matching installer SHA-256. GitHub's v1.1.11 source archives contain this project source; the website lives in its separate repository.
+`engine/` contains the already-patched sources used by the released installer, including custom tunic colors and the classic counters fix. Classic-voice preparation imports a user-selected ZIP; recordings are not bundled. `SOURCE-MANIFEST.json` records the engine file hashes and the matching installer SHA-256. GitHub's v1.1.12 source archives contain this project source; the website lives in its separate repository.
 
 ## Get started
 
@@ -36,14 +36,13 @@ NVIDIA's DLSS files are downloaded separately through the launcher after accepti
 
 ## Latest update
 
-**Ocarina Reborn v1.1.11 - Input fixes**
+**Ocarina Reborn v1.1.12 - GPU memory and shader cache**
 
-- **Gyro aiming** - Fixed diagonal drift that could build up over time with custom motion sensitivity or inverted motion controls.
-- **Windows keyboard** - Suppressed unwanted system beeps when tapping Alt or using Alt with a letter. Alt+Space still opens the window menu.
+- **Rendering** - Fixed a lookup that could miss part of a larger GPU memory region when a smaller one overlapped it.
+- **Memory tracking** - The renderer can now grow its list of memory regions. Releasing the same region twice no longer removes another active entry.
+- **Steam on Windows** - Disabled duplicate Vulkan shader recording for this process. NVIDIA users launching through Steam may see less repeat shader preparation when Steam redirects the game to an empty cache. Existing cache files stay in place.
 
-Restart the launcher, select **Update** and let it update the game once. Saves and settings stay.
-
-No gameplay or regression tests were run for this release. Please report issues in **#post-your-logs-here** with your controller model, motion settings and a fresh Debug Package.
+Restart the launcher and select **Update**. No gameplay or regression tests were run. If you see missing graphics or repeated shader preparation, please post a fresh **Debug Package** in **#post-your-logs-here** and mention whether you launched through Steam.
 
 ## Feedback and troubleshooting
 

@@ -28,3 +28,8 @@ The 1.1.4-22 test source includes selected changes from Longshot (XInput backgro
 Texture transfer virtual-core handoff adapted from ProjectReLink commit 550bde68b17c19c55fca1e9fb71c41394eaa00cd (GPL-3.0-or-later), host/rx_backend.c.
 
 Motion orientation and Windows Alt handling adapted from ProjectReLink commits 29ff0d135f and 45cce1395e (GPL-3.0-or-later).
+
+## 1.1.12
+Adapted from ProjectReLink contributors under the upstream GPL terms:
+- https://github.com/pixl27/ProjectReLink/commit/d8ac899727b53699fc3a686f051ec895cf0b0d3a
+- https://github.com/pixl27/ProjectReLink/commit/6522f22aff59a933339404b77c321ff93d752c86

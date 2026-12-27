@@ -1,6 +1,6 @@
 {
-  "version": "1.1.11",
-  "installer_stamp": "20261227-121016",
+  "version": "1.1.12",
+  "installer_stamp": "20261227-122319",
   "engine_base": "v2.3.2",
   "engine_source_sha256": {
     "engine/.gitattributes": "e5f3ddcef39226a920751f1f54d040b0a2fadecf2dfd423d4652c5840c23a7bc",
@@ -1109,7 +1109,7 @@
     "engine/gpu/vk/vk_jobs.h": "a281f7655685f34d7520b3dca3ac5abcaaaeede288ad8ae8048dfa7c9d5638c6",
     "engine/gpu/vk/vk_loader.h": "39ab0d15d59867f2234f797e795f7268d0f21460e0bc58ea753ee8ca2970170d",
     "engine/gpu/vk/vk_main.cpp": "839d1f7ce20ee952aab464ade6369bf16cf0f9891cad7cea2b720f0b7cb06fda",
-    "engine/gpu/vk/vk_memory.cpp": "c4bf2feeba49ceccf6ed21b8c24cf47a96eb5f3fba522c2af6f1a82181b51dd1",
+    "engine/gpu/vk/vk_memory.cpp": "064b46b26d7339c1221a2e713e887d6a1884e81b9234cd28d1322a4f85c57d75",
     "engine/gpu/vk/vk_menu.cpp": "ee228ee220092bbaae07b4737a43609bb1d4075ab68653943e6af73b83840418",
     "engine/gpu/vk/vk_menu.h": "f3dbe38ec9d6584f1da804081327f70cb45ffc2b8271daf1fd7ff23f06fd3af2",
     "engine/gpu/vk/vk_menu_hit.h": "6fc2d36db7fb12b8ac894df2789952c3858b1b60cd552dd813e9149e193b1682",
@@ -1174,7 +1174,7 @@
     "engine/host/hos_crash_record.c": "f1c4e3c55d7402837b2978cef83abe10d3db47521b86231e93155cad7f6dfa6c",
     "engine/host/hos_crash_record.h": "9240eed1c8e15c1514a521b6915ce81c3a95ff0f3951875abaa09ccd2118ca5a",
     "engine/host/hos_hostcall.c": "b14e09f78299fe0f255b0f4ef84a0a8793966a63309747ac734f341738db1eaa",
-    "engine/host/hos_main.c": "718e8417dda345208087755ce6ae401dbff618f0148c0626687cfa824b2fcb9e",
+    "engine/host/hos_main.c": "f160be29c55ab09285b9e6ae91b53dc932d965d87e00456ffe6f6963ddc1e55c",
     "engine/host/hos_mem.c": "e1542c5355958c5ec169f9ad3876225aad45a149ff2410da91ea9b775a9107a8",
     "engine/host/hos_motion.h": "1a74967d456cdcbba49d90608ec638d78adbe266308c27e54e0ed6b1eaee1cd4",
     "engine/host/hos_paths.h": "7c4865201bd969695fd80b1de171bb4fc806d3b60d5fcec9bc8f7fa36c2a4843",
@@ -1213,9 +1213,9 @@
     "engine/host/nn_vi.c": "81d825cd92e38a4f41cbf165dac917aa9d25fb1a34a29f302b648c8d6d488638",
     "engine/host/nn_video.c": "9061c02a62d8652fb880ae4ce087b3a651b9cac380447835f5c6d44a901d5828",
     "engine/host/no_wgpu_stubs.c": "30560df6b1ff102a528cc2cff24af04c0fe803bef9f4d06abc1dc3e8152e6975",
-    "engine/host/nvdrv.c": "7189eb2e152f222957334ce361fc20c58ca030473e16d958849af372c67be178",
+    "engine/host/nvdrv.c": "e89067f17bf04ecadcf5cc52fccb055f698834994f8cd7d2d85d34fca63c6aaf",
     "engine/host/nvn_layout.c": "20c3015f98c1342b1be26a12d498f1bc1cda2ba29bca580840d64720304ec4a1",
-    "engine/host/nvn_native.c": "79c85c4e5aa5166f8711b3171d941691a610bc332aa5f76fc9db892b4db23920",
+    "engine/host/nvn_native.c": "b1eeeedc28c4288e031548ca5b688a946ee06779552c63191fa10d4cf68880a5",
     "engine/host/ocr_amiibo.c": "3c354938afe3100d7951cbf0c655d664c61361f00d4ffdefc84211b8b52eb56c",
     "engine/host/ocr_amiibo_file.h": "dbd62a08cc65a446df09d0ffd45505b055a0401032e5266037fd5ead7d770634",
     "engine/host/ocr_amiibo_rules.c": "78f521cb81329c0df9fe423017d0fa894b0c122f36f1ecdd9a3bfb1b1e3a5aa1",
@@ -1266,6 +1266,7 @@
     "engine/host/save_backup.c": "1c079a46e0e5510432fc0b12436be750726204e9aad3640b768cffda6bfd2c9b",
     "engine/host/save_backup.h": "c54ecb00b18f7e4acc83be5f5166cfcad360329f66f1289f3a524f4a0dacd85d",
     "engine/host/steam_pads.h": "542d42aab8bc97444fb467cd16a6b76145aadb772d21dcdf5ef88d0ad2ad8129",
+    "engine/host/steam_shader_env.h": "cee6b0c3e04f660d26048bf52ed8fa0a9cb0df3bd0ad7dda3986dd3b8c3801f8",
     "engine/host/windows_stop.c": "b6a4cbd8856e39ca6fc28df1fd6663db5c547c190ea23808efb5ce6627c242e7",
     "engine/host/zstd_native.c": "876441348e18ae5c487aeede9c280cfc5d9471b805ba7e9a6024ea2c40c77c00",
     "engine/nx2/adr_entries.py": "c8fab33d493ba253383cd485088a6ab7f2adf3880e17d3e0cef23a024e8fd76e",
@@ -2673,10 +2674,10 @@
     "engine/wgpu-native/wgpu-native-meta/webgpu.yml": "f9e2ef6f1b5f91ad1c077c15c6fba5f55e6f52935af2adef40bc5597b06bb5ca",
     "engine/wgpu-native/wgpu-native-meta/wgpu-native-git-tag": "390263a8ff03ba3577a2d161b36b5bceb3efa9b668b9dd8aa225aa308aefd03a"
   },
-  "notes": "Corresponding source for 1.1.11 input fixes.",
-  "distribution_status": "release 1.1.11; no bundled recordings",
+  "notes": "Corresponding source for 1.1.12 GPU memory and shader cache changes.",
+  "distribution_status": "release 1.1.12; no bundled recordings",
   "git_normalized_source_sha256": {
     "engine/gpu/build-shadertool.bat": "9c799d781e874d8f224ee44b54ecc2c21cf7f4d872c62046177129506811ca77"
   },
-  "installer_sha256": "fed4f15ca5b801102469e8e569287dcfdb29b7d4a76d0c2e2b5a34ebe3fdda1a"
+  "installer_sha256": "dd9ab46f4349876f30878d096ad42e29f8679a97c99f47c765edca8e52072ecb"
 }

@@ -2032,6 +2032,39 @@ static int narrow_paths_ok(int argc, char **argv) {
     return 0;
 }
 
+#include "steam_shader_env.h"
+static void win_unset_env(const char *name) {
+    SetEnvironmentVariableA(name, NULL);
+    char buf[128];
+    if (snprintf(buf, sizeof buf, "%s=", name) < (int)sizeof buf) _putenv(buf);
+}
+/* Disable Fossilize before Vulkan loads. Prefer the prepared cache over an empty Steam
+   cache, but keep a populated Steam cache when it may be the only warm copy. */
+static void win_steam_driver_env_choose(void) {
+    const SteamShaderEnvPlan plan = steam_shader_env_classify(
+        getenv("SteamAppId"),
+        getenv("SteamGameId"),
+        getenv("ENABLE_VK_LAYER_VALVE_steam_fossilize_1"),
+        getenv("__GL_SHADER_DISK_CACHE_PATH"),
+        getenv("__GL_SHADER_DISK_CACHE_APP_NAME"),
+        getenv("__GL_SHADER_DISK_CACHE_READ_ONLY_APP_NAME"),
+        getenv("__GL_SHADER_DISK_CACHE_READ_ONLY_APP_NAME_2"));
+    const int keep_nv = steam_shader_env_has_nv_drops(&plan) && steam_shader_env_keep_nv(&plan);
+    const int dropped_nv = steam_shader_env_has_nv_drops(&plan) && !keep_nv;
+    if (!plan.drop_fossilize && !dropped_nv && !keep_nv) return;
+    if (plan.drop_fossilize) {
+        SetEnvironmentVariableA("DISABLE_VK_LAYER_VALVE_steam_fossilize_1", "1");
+        _putenv("DISABLE_VK_LAYER_VALVE_steam_fossilize_1=1");
+        win_unset_env("ENABLE_VK_LAYER_VALVE_steam_fossilize_1");
+    }
+    if (dropped_nv && plan.drop_nv_path) win_unset_env("__GL_SHADER_DISK_CACHE_PATH");
+    if (dropped_nv && plan.drop_nv_app_name) win_unset_env("__GL_SHADER_DISK_CACHE_APP_NAME");
+    if (dropped_nv && plan.drop_nv_ro_app_name) win_unset_env("__GL_SHADER_DISK_CACHE_READ_ONLY_APP_NAME");
+    if (dropped_nv && plan.drop_nv_ro_app_name_2) win_unset_env("__GL_SHADER_DISK_CACHE_READ_ONLY_APP_NAME_2");
+    fprintf(stderr, "vk: Steam shader capture disabled=%d, NVIDIA cache override cleared=%d, retained=%d\n",
+            plan.drop_fossilize, dropped_nv, keep_nv);
+}
+
 int main(int argc, char **argv) {
 #else
 static int game_main(int argc, char **argv) {
@@ -2052,6 +2085,7 @@ static int game_main(int argc, char **argv) {
         hos_relaunch_keep_env();
     }
     load_ocarina_reborn_env();
+    win_steam_driver_env_choose();
 #endif
     /* (the settings file, in the user folder: chosen before the crash window's helper, the Discord status and the renderer read
        it, and after ocarina_reborn_env.txt, which may set HOS_OPTIONS_FILE; Linux's main chose it already: host/options_path.c) */
