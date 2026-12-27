@@ -1,19 +1,8 @@
-**Ocarina Reborn v1.1.10 — Stability Fixes**
+**Ocarina Reborn v1.1.11 - Input fixes**
 
-**🛠️ Stability**
-- Fixed a rare start failure on AMD graphics cards: the game no longer gives up when the driver briefly reports an error right after the window opens.
-- Fixed a case where a newly started game thread could take over an old thread's state and silently not start.
-- Safer graphics data handling: lists of textures, images and buffers are fully checked before they are read.
+- **Gyro aiming** - Fixed diagonal drift that could build up over time with custom motion sensitivity or inverted motion controls.
+- **Windows keyboard** - Suppressed unwanted system beeps when tapping Alt or using Alt with a letter. Alt+Space still opens the window menu.
 
-**💬 Dialogue**
-- With **Text speed** above Normal, the sages' last words on the white screen after a temple are no longer cut off. That screen now keeps the game's own pace so the voice finishes; all other dialogue stays as fast as you chose.
+Restart the launcher, select **Update** and let it update the game once. Saves and settings stay.
 
-**ℹ️ Updating**
-- Install over your existing version, then let the launcher update the game. The game code is rebuilt once, so it takes a few minutes longer than usual.
-- Shader caches stay: no full shader preparation is needed for this update. Saves and settings stay.
-
-**📊 Help us improve**
-- If you notice stutters or crashes, press **Ctrl+F8** when it happens, close the game and create a **Debug Package** in the launcher.
-- Post it in **#post-your-logs-here** with the area and what happened.
-
-Thanks for testing! 💙
+No gameplay or regression tests were run for this release. Please report issues in **#post-your-logs-here** with your controller model, motion settings and a fresh Debug Package.

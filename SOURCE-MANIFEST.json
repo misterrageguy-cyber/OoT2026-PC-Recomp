@@ -1,6 +1,6 @@
 {
-  "version": "1.1.10",
-  "installer_stamp": "20261207-030933",
+  "version": "1.1.11",
+  "installer_stamp": "20261227-121016",
   "engine_base": "v2.3.2",
   "engine_source_sha256": {
     "engine/.gitattributes": "e5f3ddcef39226a920751f1f54d040b0a2fadecf2dfd423d4652c5840c23a7bc",
@@ -1160,7 +1160,7 @@
     "engine/host/control.h": "c9882b2297283ffb285a2f1de234986125009b7a457b09f245fc078f39b7670a",
     "engine/host/dav1d_av1.c": "c223ebb7fcd41de39afc4804a3887fe6f0c6bcf62aca97643be732614983aa75",
     "engine/host/discord_rpc.c": "9da7f1acff00b95348c7341ee1403a406c626a143f01aca6653a26e2d311d49d",
-    "engine/host/display.c": "a6fbfb04278e5878cfb895886b5da5ddd464db525aa17e4dd26b1fdce108772e",
+    "engine/host/display.c": "52bfd93884b827711632721d86e9693f9fcb42cd8cf9232883040c4e7592e393",
     "engine/host/display_pointer.h": "d16ac0c431d5d7e8db6c96ab33c6a76d790e8d85686f1425f9a77bb88c887382",
     "engine/host/frame_whole.h": "44fb123630a5365b2b0f3cf101cf882e096e8352755ceae189e4b037bdd6b50d",
     "engine/host/game_layout.c": "34781c92d11cbc0d9eee8a2eacbc3de8777a65638eb650fd9c8cc5fded51aa76",
@@ -1176,7 +1176,7 @@
     "engine/host/hos_hostcall.c": "b14e09f78299fe0f255b0f4ef84a0a8793966a63309747ac734f341738db1eaa",
     "engine/host/hos_main.c": "718e8417dda345208087755ce6ae401dbff618f0148c0626687cfa824b2fcb9e",
     "engine/host/hos_mem.c": "e1542c5355958c5ec169f9ad3876225aad45a149ff2410da91ea9b775a9107a8",
-    "engine/host/hos_motion.h": "43bec7bee9c1b200c79d9d6e96a8f4a8a07c5d1f2de51adfacea6d63a559d243",
+    "engine/host/hos_motion.h": "1a74967d456cdcbba49d90608ec638d78adbe266308c27e54e0ed6b1eaee1cd4",
     "engine/host/hos_paths.h": "7c4865201bd969695fd80b1de171bb4fc806d3b60d5fcec9bc8f7fa36c2a4843",
     "engine/host/hos_relaunch.c": "95db78a4d2b0b9469eeb5fde0aaea0fd6cfd03aa94b2ba0ee7c9069bbf0eb693",
     "engine/host/hos_relaunch.h": "3240864c1771a0f0ce6a68fd1b56bd3c3408ad86b3b5fcf91422785d571702bc",
@@ -2673,10 +2673,10 @@
     "engine/wgpu-native/wgpu-native-meta/webgpu.yml": "f9e2ef6f1b5f91ad1c077c15c6fba5f55e6f52935af2adef40bc5597b06bb5ca",
     "engine/wgpu-native/wgpu-native-meta/wgpu-native-git-tag": "390263a8ff03ba3577a2d161b36b5bceb3efa9b668b9dd8aa225aa308aefd03a"
   },
-  "notes": "Corresponding source for v1.1.10: startup surface query retry, reused ThreadType lookup, NVN array bind bounds, sages texts keep their pace. No game data, translated game code or bundled recordings.",
-  "distribution_status": "release 1.1.10; no bundled recordings",
+  "notes": "Corresponding source for 1.1.11 input fixes.",
+  "distribution_status": "release 1.1.11; no bundled recordings",
   "git_normalized_source_sha256": {
     "engine/gpu/build-shadertool.bat": "9c799d781e874d8f224ee44b54ecc2c21cf7f4d872c62046177129506811ca77"
   },
-  "installer_sha256": "acd2ab88b7cae84341402dd477cd3142b959783cbca58a27ff744ede727fcc27"
+  "installer_sha256": "fed4f15ca5b801102469e8e569287dcfdb29b7d4a76d0c2e2b5a34ebe3fdda1a"
 }

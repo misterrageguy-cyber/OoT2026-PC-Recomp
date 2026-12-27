@@ -4,15 +4,15 @@ This repository contains the **Ocarina Reborn launcher, patched engine and build
 
 A native Windows x64 version of **The Legend of Zelda: Ocarina of Time (Switch 2)**, built on your PC from your own `.nup` game file.
 
-**Current release: v1.1.10 · December 7, 2026**
+**Current release: v1.1.11 · December 27, 2026**
 
 [Download the latest release](https://github.com/ocarina-pc-native-build/ocarina-pc-native-build.github.io/releases/latest) · [Website](https://ocarina-pc-native-build.github.io/) · [Discord](https://discord.gg/vDPAcc6JnY)
 
 ## Source code
 
-The actual **v1.1.10 source** is here: [engine and renderer](engine/), [game-build pipeline](engine/nx2/), [Ocarina Reborn launcher](tools/alpha/launcher/), [installer/build scripts](scripts/), [custom hooks and graphics](tools/alpha/hud/), [tests](tools/alpha/tests/) and [build instructions](BUILDING.md). The original [engine builder source](engine/builder/) is retained alongside the Ocarina Reborn launcher.
+The actual **v1.1.11 source** is here: [engine and renderer](engine/), [game-build pipeline](engine/nx2/), [Ocarina Reborn launcher](tools/alpha/launcher/), [installer/build scripts](scripts/), [custom hooks and graphics](tools/alpha/hud/), [tests](tools/alpha/tests/) and [build instructions](BUILDING.md). The original [engine builder source](engine/builder/) is retained alongside the Ocarina Reborn launcher.
 
-`engine/` contains the already-patched sources used by the released installer, including custom tunic colors and the classic counters fix. Classic-voice preparation imports a user-selected ZIP; recordings are not bundled. `SOURCE-MANIFEST.json` records the engine file hashes and the matching installer SHA-256. GitHub's v1.1.10 source archives contain this project source; the website lives in its separate repository.
+`engine/` contains the already-patched sources used by the released installer, including custom tunic colors and the classic counters fix. Classic-voice preparation imports a user-selected ZIP; recordings are not bundled. `SOURCE-MANIFEST.json` records the engine file hashes and the matching installer SHA-256. GitHub's v1.1.11 source archives contain this project source; the website lives in its separate repository.
 
 ## Get started
 
@@ -34,29 +34,16 @@ You need Windows x64, a Vulkan-capable graphics card and your own supported game
 
 NVIDIA's DLSS files are downloaded separately through the launcher after accepting NVIDIA's license.
 
-## What's new in v1.1.10
+## Latest update
 
-**Ocarina Reborn v1.1.10 — Stability Fixes**
+**Ocarina Reborn v1.1.11 - Input fixes**
 
-**🛠️ Stability**
-- Fixed a rare start failure on AMD graphics cards: the game no longer gives up when the driver briefly reports an error right after the window opens.
-- Fixed a case where a newly started game thread could take over an old thread's state and silently not start.
-- Safer graphics data handling: lists of textures, images and buffers are fully checked before they are read.
+- **Gyro aiming** - Fixed diagonal drift that could build up over time with custom motion sensitivity or inverted motion controls.
+- **Windows keyboard** - Suppressed unwanted system beeps when tapping Alt or using Alt with a letter. Alt+Space still opens the window menu.
 
-**💬 Dialogue**
-- With **Text speed** above Normal, the sages' last words on the white screen after a temple are no longer cut off. That screen now keeps the game's own pace so the voice finishes; all other dialogue stays as fast as you chose.
+Restart the launcher, select **Update** and let it update the game once. Saves and settings stay.
 
-**ℹ️ Updating**
-- Install over your existing version, then let the launcher update the game. The game code is rebuilt once, so it takes a few minutes longer than usual.
-- Shader caches stay: no full shader preparation is needed for this update. Saves and settings stay.
-
-**📊 Help us improve**
-- If you notice stutters or crashes, press **Ctrl+F8** when it happens, close the game and create a **Debug Package** in the launcher.
-- Post it in **#post-your-logs-here** with the area and what happened.
-
-Thanks for testing! 💙
-
-[Full release notes and SHA-256](https://github.com/ocarina-pc-native-build/ocarina-pc-native-build.github.io/releases/tag/v1.1.4) · [All releases](https://github.com/ocarina-pc-native-build/ocarina-pc-native-build.github.io/releases)
+No gameplay or regression tests were run for this release. Please report issues in **#post-your-logs-here** with your controller model, motion settings and a fresh Debug Package.
 
 ## Feedback and troubleshooting
 

@@ -455,6 +455,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         return 0;
     }
     case WM_SYSCOMMAND:
+        if ((wp & 0xFFF0) == SC_KEYMENU && lp == 0) return 0;
         if ((wp & 0xFFF0) == SC_SCREENSAVE && !(wp & SCF_ISSECURE) &&
             renderer && GetForegroundWindow() == w && !IsIconic(w)) {
             BOOL secure = TRUE;   /* unknown or protected policy keeps Windows' normal handling */
@@ -517,9 +518,9 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         }
         break;
-    case WM_SYSCHAR:   /* (its character: without this Windows beeps, as for an Alt key with no menu) */
-        if (wp == '\r') return 0;
-        break;
+    case WM_SYSCHAR:
+        if (wp == ' ') break;  /* Keep Alt+Space for the system menu. */
+        return 0;
     case WM_APP + 7:   /* (the Insert menu's row) */
         set_fullscreen(w, (int)wp);
         return 0;
